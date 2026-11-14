@@ -30,17 +30,17 @@ bird_app.include_router(feeder_router, prefix="/api/v1", tags=["feeders"])
 
 
 @bird_app.get("/health")
-def health():
+def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
 @bird_app.get("/ready")
-def ready():
+def ready() -> dict[str, bool]:
     return {"ready": hasattr(bird_app.state, "classifier")}
 
 
 @bird_app.get("/db-check")
-def db_check():
+def db_check() -> dict[str, str]:
     with engine.connect() as conn:
         conn.execute(text("SELECT 1"))
 

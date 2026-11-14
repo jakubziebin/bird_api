@@ -47,4 +47,3 @@ class BirdVisit(Base):
     )
 
     feeder: Mapped[Feeder] = relationship(back_populates="visits")
-    

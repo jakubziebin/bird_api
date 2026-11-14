@@ -3,7 +3,6 @@ services:
     build: .
     environment:
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
-      HF_HUB_DISABLE_SSL_VERIFICATION: ${HF_HUB_DISABLE_SSL_VERIFICATION:-0}
     container_name: bird_api
     ports:
       - "8000:8000"

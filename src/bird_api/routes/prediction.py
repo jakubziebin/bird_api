@@ -70,7 +70,7 @@ def format_predictions(prediction: list[dict], max_results: int = 5) -> list[dic
 @router.post("/predict", response_model=PredictionResponse)
 async def predict(request: Request, file: UploadFile):
     """Predict the species of a bird in an uploaded image file."""
-    
+
     prediction = await classify_file(request, file)
 
     return {"predictions": format_predictions(prediction)}
@@ -88,7 +88,7 @@ async def predict_and_store(
     db: Session = Depends(get_db),  # noqa: B008
 ):
     feeder = db.scalar(select(Feeder).where(Feeder.feeder_id == feeder_id))
-    
+
     if feeder is None:
         raise HTTPException(status_code=404, detail="Feeder not found")
 

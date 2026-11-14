@@ -2,13 +2,12 @@ from __future__ import annotations
 
 from logging.config import fileConfig
 
-from alembic import context
-from sqlalchemy import engine_from_config
-from sqlalchemy import pool
+from sqlalchemy import engine_from_config, pool
 
+from alembic import context
+from bird_api.core import models  # noqa: F401
 from bird_api.core.config import settings
 from bird_api.core.database import Base
-from bird_api.core import models  # noqa: F401
 
 config = context.config
 config.set_main_option("sqlalchemy.url", settings.database_url)

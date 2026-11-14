@@ -3,10 +3,8 @@ from __future__ import annotations
 from io import BytesIO
 from typing import Any, Final
 
-
 from fastapi.testclient import TestClient
 from PIL import Image
-
 
 TEST_EMAIL: Final[str] = "test@example.com"
 TEST_FEEDER_ID: Final[str] = "feeder-001"
