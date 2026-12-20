@@ -9,7 +9,7 @@ RUN apt-get update \
 
 WORKDIR /app
 COPY . .
-RUN uv sync --frozen --no-cache
+RUN uv sync --frozen --no-cache --no-dev
 
 
 EXPOSE 8000
